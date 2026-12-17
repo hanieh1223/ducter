@@ -977,6 +977,73 @@
       font-size: 0.85rem;
     }
 
+    /* ========== SQUARE UI POLISH ========== */
+    :root {
+      --radius: 8px;
+      --transition: all 0.28s cubic-bezier(0.2, 0.65, 0.25, 1);
+    }
+
+    .nav a,
+    .lang-switcher,
+    .lang-btn,
+    .btn,
+    .footer-logo,
+    .feature-card,
+    .feature-icon,
+    .section-label,
+    .about-image,
+    .stat-item,
+    .service-card,
+    .service-icon,
+    .doctor-card,
+    .contact-item-icon,
+    .contact-form,
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border-radius: 8px;
+    }
+
+    .lang-switcher { border-radius: 8px; }
+    .lang-btn { border-radius: 5px; }
+    .feature-icon,
+    .service-icon { border-radius: 8px; }
+    .section-label { border-radius: 6px; }
+    .about-image,
+    .doctor-card,
+    .contact-form { border-radius: 10px; }
+    .btn { border-radius: 7px; }
+
+    /* Scroll motion across the page, not only the feature strip */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal.from-left { transform: translateX(-30px); }
+    .scroll-reveal.from-right { transform: translateX(30px); }
+    .scroll-reveal.is-in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .service-card.scroll-reveal:nth-child(2),
+    .doctor-card.scroll-reveal:nth-child(2) { transition-delay: 100ms; }
+    .service-card.scroll-reveal:nth-child(3),
+    .doctor-card.scroll-reveal:nth-child(3) { transition-delay: 180ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-reveal,
+      .scroll-reveal.from-left,
+      .scroll-reveal.from-right {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
     /* ========== RESPONSIVE ========== */
     @media (max-width: 1024px) {
       .features-inner {
@@ -1753,6 +1820,32 @@
       featureCards.forEach((card) => featureObserver.observe(card));
     } else {
       featureCards.forEach((card) => card.classList.add('is-visible'));
+    }
+
+    // Reveal major page content on scroll in both directions.
+    const revealTargets = document.querySelectorAll(
+      '.section-header, .about-grid, .stat-item, .service-card, .doctor-card, .contact-grid, .cta-inner'
+    );
+    revealTargets.forEach((element, index) => {
+      element.classList.add('scroll-reveal');
+      if (element.matches('.about-grid')) {
+        element.classList.add('from-right');
+      } else if (index % 2 === 1) {
+        element.classList.add('from-left');
+      } else {
+        element.classList.add('from-right');
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const pageRevealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
+      revealTargets.forEach((element) => pageRevealObserver.observe(element));
+    } else {
+      revealTargets.forEach((element) => element.classList.add('is-in-view'));
     }
 
     // Init
