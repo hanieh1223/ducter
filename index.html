@@ -1136,9 +1136,342 @@
         font-size: 0.95rem;
       }
     }
+
+    /* ========== REFINED CLINIC EDITORIAL LAYOUT ========== */
+    :root {
+      --primary: #254c69;
+      --primary-dark: #203b4b;
+      --primary-light: #54758a;
+      --accent: #b89a5a;
+      --bg: #f5f5f2;
+      --bg-soft: #eeeee8;
+      --text: #26343b;
+      --text-muted: #68777d;
+      --shadow: 0 12px 34px rgba(27, 45, 54, 0.10);
+    }
+
+    body { background: #fff; color: var(--text); }
+
+    .clinic-topbar {
+      position: relative;
+      z-index: 1002;
+      min-height: 34px;
+      background: #f3f2ed;
+      color: #647178;
+      border-bottom: 1px solid #e8e6df;
+      font-size: .76rem;
+    }
+    .clinic-topbar-inner {
+      max-width: 1280px;
+      min-height: 34px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header {
+      position: relative;
+      top: auto; left: auto; right: auto;
+      background: rgba(255,255,255,.98);
+      border-bottom: 1px solid #ececea;
+      backdrop-filter: none;
+    }
+    .header-inner {
+      min-height: 76px;
+      padding: .65rem 1.5rem;
+      max-width: 1280px;
+      gap: 1.25rem;
+    }
+    .logo-img { height: 48px; }
+    .nav { gap: .15rem; }
+    .nav a {
+      color: #48565c;
+      font-size: .86rem;
+      padding: .55rem .8rem;
+      border-radius: 2px;
+    }
+    .nav a:hover, .nav a.active {
+      color: var(--primary-dark);
+      background: #f4f3ef;
+    }
+    .lang-switcher { background: #f7f7f4; border-color: #e7e5df; border-radius: 2px; }
+    .lang-btn { border-radius: 2px; }
+    .btn { border-radius: 2px; font-weight: 600; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: none;
+    }
+    .btn-primary:hover { background: #a7894e; box-shadow: none; transform: translateY(-1px); }
+    .btn-outline { color: var(--primary-dark); border: 1px solid #aeb9bd; }
+    .btn-outline:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+    .hero {
+      min-height: 270px;
+      height: clamp(230px, 23vw, 330px);
+      display: block;
+      background: #33434a;
+    }
+    .hero-bg img {
+      object-fit: cover;
+      object-position: center 42%;
+      filter: saturate(.72);
+    }
+    body[dir="ltr"] .hero-bg img { transform: none; }
+    .hero-overlay {
+      background: linear-gradient(90deg, rgba(20,31,37,.62) 0%, rgba(20,31,37,.48) 45%, rgba(20,31,37,.62) 100%);
+    }
+    body[dir="ltr"] .hero-overlay {
+      background: linear-gradient(90deg, rgba(20,31,37,.62), rgba(20,31,37,.48) 45%, rgba(20,31,37,.62));
+    }
+    .hero-inner {
+      height: 100%;
+      max-width: 1280px;
+      padding: 2rem 3.5vw;
+      justify-content: flex-start;
+    }
+    .hero-content { max-width: 570px; }
+    .hero-badge {
+      color: #fff;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.28);
+      box-shadow: none;
+      border-radius: 2px;
+      font-size: .78rem;
+      margin-bottom: .65rem;
+    }
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      line-height: 1.35;
+      margin-bottom: .45rem;
+    }
+    .hero h1 span { color: #fff; }
+    .hero-desc {
+      color: rgba(255,255,255,.88);
+      font-size: .92rem;
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: .9rem;
+    }
+    .hero-actions { gap: .6rem; }
+    .hero-actions .btn { padding: .58rem 1rem; font-size: .82rem; }
+    .hero-hand-icon {
+      top: 1.25rem;
+      right: max(2rem, calc((100vw - 1200px)/2));
+      width: 44px; height: 44px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 2px;
+      box-shadow: none;
+      background: rgba(255,255,255,.94);
+      animation: none;
+    }
+    body[dir="ltr"] .hero-hand-icon { right: auto; left: max(2rem, calc((100vw - 1200px)/2)); }
+
+    .about {
+      position: relative;
+      z-index: 3;
+      background: #fff;
+      padding: 0 1.5rem 3.5rem;
+    }
+    .about-grid {
+      max-width: 1120px;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+      direction: rtl;
+    }
+    .about-image {
+      position: relative;
+      z-index: 4;
+      margin-top: -48px;
+      border: 7px solid #fff;
+      border-radius: 0;
+      box-shadow: 0 8px 26px rgba(27,45,54,.13);
+      overflow: hidden;
+      background: #e8ecea;
+      max-width: 390px;
+      justify-self: center;
+    }
+    .about-image img {
+      width: 100%;
+      height: clamp(250px, 27vw, 340px);
+      object-fit: cover;
+      object-position: center;
+    }
+    .about-content { padding: 2.5rem 0 1rem; }
+    .about-content .section-label {
+      color: var(--accent);
+      background: transparent;
+      padding: 0;
+      margin-bottom: .35rem;
+      font-size: .86rem;
+      border-radius: 0;
+    }
+    .about-content h2 {
+      color: #202c32;
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      line-height: 1.35;
+      margin-bottom: .8rem;
+      max-width: 620px;
+    }
+    .about-content p {
+      color: #657178;
+      font-size: .91rem;
+      line-height: 1.95;
+      max-width: 620px;
+      margin-bottom: .7rem;
+    }
+    .stats {
+      gap: .65rem;
+      margin-top: 1.35rem;
+    }
+    .stat-item {
+      background: #f7f7f4;
+      border: 1px solid #ecebe5;
+      border-radius: 0;
+      box-shadow: none;
+      padding: .85rem .65rem;
+    }
+    .stat-num { color: var(--accent); font-size: 1.45rem; }
+    .stat-label { color: #68777d; font-size: .76rem; }
+
+    .features {
+      background: #f4f4f0;
+      padding: 2rem 1.5rem;
+      box-shadow: none;
+      border-top: 1px solid #ecece7;
+      border-bottom: 1px solid #ecece7;
+    }
+    .features-inner { max-width: 1120px; gap: 0; }
+    .feature-card {
+      background: transparent;
+      border: 0;
+      border-left: 1px solid #deded7;
+      border-radius: 0;
+      padding: 1rem 1.15rem;
+      box-shadow: none;
+    }
+    .feature-card:last-child { border-left: 0; }
+    .feature-card:hover {
+      background: rgba(255,255,255,.55);
+      box-shadow: none;
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      width: 40px; height: 40px;
+      margin-bottom: .65rem;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--accent);
+    }
+    .feature-icon svg { width: 23px; height: 23px; }
+    .feature-card h3 { color: var(--primary-dark); font-size: .92rem; }
+    .feature-card p { color: #738087; font-size: .78rem; line-height: 1.7; }
+
+    .section { padding: 4.5rem 1.5rem; }
+    .section-header { margin-bottom: 2.4rem; }
+    .section-label {
+      color: var(--accent);
+      background: #f3f1e9;
+      border-radius: 2px;
+    }
+    .section-header h2, .service-card h3, .doctor-info h3 { color: var(--primary-dark); }
+    .services-grid { gap: 1rem; }
+    .service-card, .doctor-card, .contact-form, .stat-item {
+      border-radius: 2px;
+      box-shadow: none;
+    }
+    .service-card { border: 1px solid #e9e9e4; }
+    .service-card::before { background: var(--accent); }
+    .service-icon {
+      background: #f3f1e9;
+      color: var(--accent);
+      border-radius: 2px;
+    }
+    .doctor-card { border: 1px solid #e9e9e4; }
+    .contact-form { border: 1px solid #e9e9e4; }
+
+    @media (max-width: 1100px) {
+      .hero { height: 270px; min-height: 270px; }
+      .hero-bg { position: absolute; inset: 0; width: auto; aspect-ratio: auto; max-height: none; margin-top: 0; }
+      .hero-bg::after { display: none; }
+      .hero-overlay { display: block; }
+      .hero-inner { text-align: right; justify-content: flex-start; padding: 2rem 1.5rem; }
+      .hero-content { max-width: 520px; }
+      .hero-actions { justify-content: flex-start; }
+      .hero-hand-icon { top: 1rem; right: 1rem; }
+      body[dir="ltr"] .hero-hand-icon { left: 1rem; right: auto; }
+    }
+    @media (max-width: 768px) {
+      .clinic-topbar-inner { padding: 0 .9rem; font-size: .68rem; }
+      .header-inner { min-height: 66px; padding: .55rem .9rem; }
+      .logo-img { height: 40px; }
+      .nav {
+        top: 100%;
+        padding: .7rem;
+        border-top: 1px solid #ececea;
+      }
+      .hero { height: auto; min-height: 300px; }
+      .hero-inner {
+        min-height: 300px;
+        padding: 2.6rem 1.1rem 2rem;
+        text-align: right;
+      }
+      .hero-content { max-width: 100%; }
+      .hero h1 { font-size: 1.75rem; }
+      .hero-desc { font-size: .86rem; }
+      .hero-actions { justify-content: flex-start; }
+      .about { padding: 0 1rem 2.4rem; }
+      .about-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .about-image {
+        order: 0;
+        margin-top: -26px;
+        width: min(82%, 340px);
+        max-width: none;
+      }
+      .about-image img { height: 250px; }
+      .about-content {
+        order: 1;
+        width: 100%;
+        padding: 1.5rem .1rem .5rem;
+      }
+      .about-content h2 { font-size: 1.55rem; }
+      .stats { grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+      .stat-item { padding: .7rem .35rem; }
+      .stat-num { font-size: 1.15rem; }
+      .stat-label { font-size: .68rem; }
+      .features { padding: 1.25rem .75rem; }
+      .features-inner { grid-template-columns: repeat(2, 1fr); }
+      .feature-card { border-left: 0; border-bottom: 1px solid #deded7; padding: .9rem .5rem; }
+      .feature-card:nth-child(odd) { border-left: 1px solid #deded7; }
+      .feature-card:nth-last-child(-n+2) { border-bottom: 0; }
+      .section { padding: 3.2rem 1rem; }
+    }
+    @media (max-width: 420px) {
+      .clinic-topbar-inner span:first-child { max-width: 62%; }
+      .hero-actions .btn { padding: .55rem .75rem; font-size: .75rem; }
+      .stats { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body dir="rtl" lang="fa">
+
+  <!-- TOP INFORMATION STRIP -->
+  <div class="clinic-topbar" aria-label="اطلاعات مرکز">
+    <div class="clinic-topbar-inner">
+      <span>مرکز تخصصی جراحی دست و شانه</span>
+      <span>تهران، ایران</span>
+    </div>
+  </div>
 
   <!-- HEADER -->
   <header class="header" id="header">
@@ -1210,6 +1543,40 @@
     </div>
   </section>
 
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="hero.png" alt="درباره مرکز" />
+      </div>
+      <div class="about-content">
+        <span class="section-label" data-i18n="aboutLabel">درباره ما</span>
+        <h2 data-i18n="aboutTitle">تخصص در جراحی دست، شانه و اندام فوقانی</h2>
+        <p data-i18n="aboutP1">
+          مرکز تخصصی جراحی دست و شانه با بهره‌گیری از تیمی مجرب از جراحان ارتوپد فوق‌تخصص، پیشرفته‌ترین روش‌های تشخیصی و درمانی را در اختیار بیماران قرار می‌دهد.
+        </p>
+        <p data-i18n="aboutP2">
+          ما معتقدیم هر بیمار داستان منحصربه‌فردی دارد و درمان باید متناسب با شرایط فردی او طراحی شود. از آسیب‌های ورزشی تا بیماری‌های مزمن، در کنار شما هستیم.
+        </p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-num">15+</div>
+            <div class="stat-label" data-i18n="stat1">سال تجربه</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">8000+</div>
+            <div class="stat-label" data-i18n="stat2">جراحی موفق</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">98%</div>
+            <div class="stat-label" data-i18n="stat3">رضایت بیماران</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- FEATURES (moved out of hero) -->
   <section class="features">
     <div class="features-inner">
@@ -1240,39 +1607,6 @@
         </div>
         <h3 data-i18n="feat4Title">خدمات با کیفیت</h3>
         <p data-i18n="feat4Desc">تمرکز بر رضایت و بهبود کیفیت زندگی بیماران</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section about" id="about">
-    <div class="about-grid">
-      <div class="about-image">
-        <img src="hero.png" alt="درباره مرکز" />
-      </div>
-      <div class="about-content">
-        <span class="section-label" data-i18n="aboutLabel">درباره ما</span>
-        <h2 data-i18n="aboutTitle">تخصص در جراحی دست، شانه و اندام فوقانی</h2>
-        <p data-i18n="aboutP1">
-          مرکز تخصصی جراحی دست و شانه با بهره‌گیری از تیمی مجرب از جراحان ارتوپد فوق‌تخصص، پیشرفته‌ترین روش‌های تشخیصی و درمانی را در اختیار بیماران قرار می‌دهد.
-        </p>
-        <p data-i18n="aboutP2">
-          ما معتقدیم هر بیمار داستان منحصربه‌فردی دارد و درمان باید متناسب با شرایط فردی او طراحی شود. از آسیب‌های ورزشی تا بیماری‌های مزمن، در کنار شما هستیم.
-        </p>
-        <div class="stats">
-          <div class="stat-item">
-            <div class="stat-num">15+</div>
-            <div class="stat-label" data-i18n="stat1">سال تجربه</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">8000+</div>
-            <div class="stat-label" data-i18n="stat2">جراحی موفق</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">98%</div>
-            <div class="stat-label" data-i18n="stat3">رضایت بیماران</div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
